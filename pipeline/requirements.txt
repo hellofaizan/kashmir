@@ -1,0 +1,7 @@
+numpy>=2.5.5
+pillow>=13.0.0
+shapely>=2.2.0
+mapbox-earcut>=2.1.0
+requests>=2.34.2
+scipy>=1.18.1
+duckdb>=2.0.1

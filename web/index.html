@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kashmir 3D — Srinagar</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #b9cfe0; font-family: system-ui, sans-serif; }
+    canvas { display: block; }
+    #overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(10, 20, 30, .45); color: #fff; cursor: pointer; z-index: 10; }
+    #overlay .card { text-align: center; max-width: 440px; padding: 28px 32px; background: rgba(10, 20, 30, .7);
+      border-radius: 14px; backdrop-filter: blur(6px); }
+    #overlay h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .5px; }
+    #overlay .sub { opacity: .75; margin-bottom: 18px; }
+    #overlay kbd { background: rgba(255,255,255,.15); border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+    #overlay .keys { line-height: 1.9; font-size: 14px; }
+    #overlay .go { margin-top: 18px; font-weight: 600; }
+    #progress { margin-top: 12px; font-size: 13px; opacity: .8; }
+    #hud { position: fixed; left: 12px; top: 12px; color: #fff; font-size: 12px; text-shadow: 0 1px 2px #000;
+      pointer-events: none; z-index: 5; line-height: 1.5; }
+    #attr { position: fixed; right: 8px; bottom: 6px; color: #fff; font-size: 10px; opacity: .8;
+      text-shadow: 0 1px 2px #000; z-index: 5; pointer-events: none; }
+    #cross { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px;
+      border-radius: 50%; background: rgba(255,255,255,.7); z-index: 5; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <div class="card">
+      <h1>Srinagar</h1>
+      <div class="sub">Lal Chowk · Downtown · Dal Lake — built from OpenStreetMap, NASA SRTM and satellite imagery</div>
+      <div class="keys">
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk &nbsp; <kbd>Shift</kbd> run &nbsp; <kbd>Mouse</kbd> look<br />
+        <kbd>F</kbd> fly mode (<kbd>Space</kbd>/<kbd>C</kbd> up/down) &nbsp; <kbd>T</kbd> back to the clock tower<br />
+        <kbd>N</kbd> day / night &nbsp; 
+<kbd>Esc</kbd> pause
+      </div>
+      <div class="keys" id="landmarks" style="margin-top:10px;opacity:.85"></div>
+      <div class="go" id="go">Loading…</div>
+      <div id="progress"></div>
+    </div>
+  </div>
+  <div id="hud"></div>
+  <div id="cross"></div>
+  <div id="attr"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
